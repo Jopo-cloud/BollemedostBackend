@@ -84,12 +84,131 @@ app.get("/fremtidigLokation/votingNavn", (req, res) => {
 })
 
 
+// Bedste bmo score
+app.get("/bmo", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, BMO_Score
+    FROM (
+        SELECT Navn,\`By\`, BMO_Score,
+        RANK() OVER (ORDER BY BMO_Score DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
 
 
+//Bedste smør
 
+app.get("/BedsteSmor", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, Smor_rating
+    FROM (
+        SELECT Navn,\`By\`, Smor_rating,
+        RANK() OVER (ORDER BY Smor_rating DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
+//Bedste ost
+app.get("/Bedsteost", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, Ost_rating
+    FROM (
+        SELECT Navn,\`By\`, Ost_rating,
+        RANK() OVER (ORDER BY Ost_rating DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
 
+//Bedste kaffe
+app.get("/Bedstekaffe", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, Kaffe_rating
+    FROM (
+        SELECT Navn,\`By\`, Kaffe_rating,
+        RANK() OVER (ORDER BY Kaffe_rating DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
 
-
+// Bedste Sødesag
+app.get("/Bedstesoedsag", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, sodt_rating
+    FROM (
+        SELECT Navn,\`By\`, sodt_rating,
+        RANK() OVER (ORDER BY sodt_rating DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
+// Bedste Kit Score
+app.get("/Kitscore", (req, res) => {
+    mysqlConnection.query(
+        `SELECT Navn, \`By\`, KIT_score
+    FROM (
+        SELECT Navn,\`By\`, KIT_score,
+        RANK() OVER (ORDER BY KIT_score DESC) AS placering
+    FROM Rating) AS rangeret
+    WHERE placering = 1
+    limit 1`,
+        (error, results) => {
+            if (error) {
+                console.error(error);
+                res.status(500).send("fejl");
+            } else {
+                res.json(results);
+            }
+        }
+    );
+});
 
 
 app.listen(3000, () => {
