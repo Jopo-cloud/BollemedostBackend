@@ -34,6 +34,7 @@ mysqlConnection.connect((error) => {
     }
 });
 
+
 // viser alle fremtidige lokationer
 app.get("/fremtidigLokation", (req, res) => {
     mysqlConnection.query("SELECT * FROM fremtidig_lokation", (err, result) => {
@@ -81,6 +82,12 @@ app.get("/fremtidigLokation/votingNavn", (req, res) => {
         res.json(result);
     })
 })
+
+
+
+
+
+
 
 
 

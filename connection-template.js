@@ -1,16 +1,16 @@
 import express from "express";
 import mysql from "mysql2";
 
-/*
 import dotenv from "dotenv";
 
 dotenv.config();
-*/
 
 // import { MongoClient } from "mongodb";
 
 
+import cors from "cors";
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // MongoDB connection
