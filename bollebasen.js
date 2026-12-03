@@ -34,19 +34,45 @@ mysqlConnection.connect((error) => {
     }
 });
 
-app.get("/bollebasen/bestBMO?category=bmo", (req, res) => {
+app.get("/bollebasen/top3", (req, res) => {
 
-    const bestBMO = `
+    let category = req.query.category;
+    let chooseArea = req.query.area;
+
+    if(category === "ost") {
+        category = "Ost_rating"
+    }
+    else if(category === "kit"){
+        category = "KIT_Score"
+    }
+    else if (category === "bolle"){
+        category = "Bolle_rating"
+    }
+    else if (category === "sødt"){
+        category = "Sodt_rating"
+    }
+    else if (category === "smør"){
+        category = "Smor_rating"
+    }
+    else if (category === "kaffe"){
+        category = "Kaffe_rating"
+    }
+    else {
+        category = "BMO_Score"
+    }
+
+    const top3sql = `
         SELECT
-            Navn AS nameOfPlace,
-            BMO_Score AS bestBMOScore
+            Navn as name,
+            ${category} AS score
         FROM rating
         WHERE IsNewest = 1
-        ORDER BY BMO_Score DESC
-            LIMIT 5
+        AND \`By\` = ?
+        ORDER BY ${category} DESC
+            LIMIT 3
     `;
 
-    mysqlConnection.query(bestBMO, (error, results) => {
+    mysqlConnection.query(top3sql, [chooseArea], (error, results) => {
 
         if (error) {
             console.error(error);
@@ -59,6 +85,8 @@ app.get("/bollebasen/bestBMO?category=bmo", (req, res) => {
         res.json(results);
     });
 });
+
+
 
 
 app.listen(3000, () => {
