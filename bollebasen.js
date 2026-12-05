@@ -78,7 +78,7 @@ app.get("/bollebasen/top3", (req, res) => {
             console.error(error);
 
             return res.status(500).json({
-                error: "Kunne ikke hente dashboard-statistik"
+                error: "Kunne ikke hente query"
             });
         }
 
@@ -86,6 +86,32 @@ app.get("/bollebasen/top3", (req, res) => {
     });
 });
 
+
+app.get("/bollebasen/bestAtPrice", (req, res) => {
+    const bestAtPriceSql = `
+    SELECT
+        Navn AS name,
+        BMO_Score AS score,
+        Pris_BMO AS price,
+        BMO_Score / Pris_BMO AS valueScore
+    FROM rating
+    WHERE IsNewest = 1
+    AND Pris_BMO > 0
+    ORDER BY valueScore DESC
+    LIMIT 3
+`;
+    // Måske limit 1 til den ovenstående?
+
+    mysqlConnection.query(bestAtPriceSql, (error, results) => {
+        if (error) {
+            console.error(error);
+            return res.status(500).json({
+                error: "Kunne ikke hente query"
+            })
+        }
+        res.json(results);
+    })
+})
 
 
 
