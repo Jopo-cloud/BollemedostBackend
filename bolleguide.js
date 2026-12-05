@@ -1,6 +1,6 @@
 import express from "express";
 import mysql from "mysql2";
-
+import cors from "cors";
 
 import dotenv from "dotenv";
 
@@ -12,6 +12,7 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 // MongoDB connection
 /*
@@ -83,6 +84,39 @@ app.get("/fremtidigLokation/votingNavn", (req, res) => {
     })
 })
 
+app.get("/fremtidigLokation/votingOmraade", (req, res) => {
+    const omraade = req.query.omraade;
+
+    mysqlConnection.query(`SELECT navn, count(voting_id) AS antal_stemmer
+                           FROM fremtidig_lokation
+                                    LEFT JOIN voting
+                                              ON fremtidig_lokation.lokation_id = voting.lokation_id
+                           WHERE omraade=?
+                           GROUP BY fremtidig_lokation.lokation_id, navn
+                           ORDER BY antal_stemmer DESC`, [omraade],
+        (err, result) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).send("error");
+            }
+            res.json(result);
+        })
+})
+
+// her kan man sorter efter omraade 
+app.get("/fremtidigLokation/valgtOmraade", (req, res) => {
+    const valgtOmraade = req.query.omraade;
+
+    mysqlConnection.query(`SELECT * FROM fremtidig_lokation WHERE omraade=?`,
+        [valgtOmraade],
+        (err, result) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).send("error");
+        }
+        res.json(result);
+        })
+})
 
 // Bedste bmo score
 app.get("/bmo", (req, res) => {
