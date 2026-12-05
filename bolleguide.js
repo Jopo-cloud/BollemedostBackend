@@ -68,7 +68,7 @@ app.post("/fremtidigLokation/vote", (req, res) => {
 app.get("/fremtidigLokation/votingNavn", (req, res) => {
    const by_navn = req.query.by_navn
 
-    mysqlConnection.query(`SELECT navn, count(voting_id) AS antal_stemmer 
+    mysqlConnection.query(`SELECT fremtidig_lokation.lokation_id,navn, count(voting_id) AS antal_stemmer 
                            FROM fremtidig_lokation
                            LEFT JOIN voting
                            ON fremtidig_lokation.lokation_id = voting.lokation_id
@@ -87,7 +87,7 @@ app.get("/fremtidigLokation/votingNavn", (req, res) => {
 app.get("/fremtidigLokation/votingOmraade", (req, res) => {
     const omraade = req.query.omraade;
 
-    mysqlConnection.query(`SELECT navn, count(voting_id) AS antal_stemmer
+    mysqlConnection.query(`SELECT  fremtidig_lokation.lokation_id,navn, count(voting_id) AS antal_stemmer
                            FROM fremtidig_lokation
                                     LEFT JOIN voting
                                               ON fremtidig_lokation.lokation_id = voting.lokation_id
