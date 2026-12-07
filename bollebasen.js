@@ -1,17 +1,17 @@
 import express from "express";
 import mysql from "mysql2";
 
-
 import dotenv from "dotenv";
 
 dotenv.config();
 
-
 // import { MongoClient } from "mongodb";
 
-
+import cors from "cors";
 const app = express();
+app.use(cors());
 app.use(express.json());
+
 
 // MongoDB connection
 /*
@@ -34,10 +34,84 @@ mysqlConnection.connect((error) => {
     }
 });
 
+app.get("/bollebasen/top3", (req, res) => {
+
+    let category = req.query.category;
+    let chooseArea = req.query.area;
+
+    if(category === "ost") {
+        category = "Ost_rating"
+    }
+    else if(category === "kit"){
+        category = "KIT_Score"
+    }
+    else if (category === "bolle"){
+        category = "Bolle_rating"
+    }
+    else if (category === "sødt"){
+        category = "Sodt_rating"
+    }
+    else if (category === "smør"){
+        category = "Smor_rating"
+    }
+    else if (category === "kaffe"){
+        category = "Kaffe_rating"
+    }
+    else {
+        category = "BMO_Score"
+    }
+
+    const top3sql = `
+        SELECT
+            Navn as name,
+            ${category} AS score
+        FROM rating
+        WHERE IsNewest = 1
+        AND \`By\` = ?
+        ORDER BY ${category} DESC
+            LIMIT 3
+    `;
+
+    mysqlConnection.query(top3sql, [chooseArea], (error, results) => {
+
+        if (error) {
+            console.error(error);
+
+            return res.status(500).json({
+                error: "Kunne ikke hente query"
+            });
+        }
+
+        res.json(results);
+    });
+});
 
 
+app.get("/bollebasen/bestAtPrice", (req, res) => {
+    const bestAtPriceSql = `
+    SELECT
+        Navn AS name,
+        BMO_Score AS score,
+        Pris_BMO AS price,
+        BMO_Score / Pris_BMO AS valueScore
+    FROM rating
+    WHERE IsNewest = 1
+    AND Pris_BMO > 0
+    ORDER BY valueScore DESC
+    LIMIT 3
+`;
+    // Måske limit 1 til den ovenstående?
 
-
+    mysqlConnection.query(bestAtPriceSql, (error, results) => {
+        if (error) {
+            console.error(error);
+            return res.status(500).json({
+                error: "Kunne ikke hente query"
+            })
+        }
+        res.json(results);
+    })
+})
 
 
 
