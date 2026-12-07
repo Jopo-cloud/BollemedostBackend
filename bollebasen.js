@@ -92,13 +92,10 @@ app.get("/bollebasen/bestAtPrice", (req, res) => {
     SELECT
         Navn AS name,
         BMO_Score AS score,
-        Pris_BMO AS price,
-        BMO_Score / Pris_BMO AS valueScore
+        Pris_BMO AS price
     FROM rating
     WHERE IsNewest = 1
     AND Pris_BMO > 0
-    ORDER BY valueScore DESC
-    LIMIT 3
 `;
     // Måske limit 1 til den ovenstående?
 
