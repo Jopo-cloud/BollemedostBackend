@@ -142,7 +142,7 @@ app.get("/bmo", (req, res) => {
 
 //Bedste smør
 
-app.get("/BedsteSmor", (req, res) => {
+app.get("/topSmor", (req, res) => {
     mysqlConnection.query(
         `SELECT Navn, \`By\`, Smor_rating
     FROM (
@@ -161,8 +161,9 @@ app.get("/BedsteSmor", (req, res) => {
         }
     );
 });
+
 //Bedste ost
-app.get("/Bedsteost", (req, res) => {
+app.get("/topOst", (req, res) => {
     mysqlConnection.query(
         `SELECT Navn, \`By\`, Ost_rating
     FROM (
@@ -183,7 +184,7 @@ app.get("/Bedsteost", (req, res) => {
 });
 
 //Bedste kaffe
-app.get("/Bedstekaffe", (req, res) => {
+app.get("/topKaffe", (req, res) => {
     mysqlConnection.query(
         `SELECT Navn, \`By\`, Kaffe_rating
     FROM (
@@ -204,7 +205,7 @@ app.get("/Bedstekaffe", (req, res) => {
 });
 
 // Bedste Sødesag
-app.get("/Bedstesoedsag", (req, res) => {
+app.get("/topSode", (req, res) => {
     mysqlConnection.query(
         `SELECT Navn, \`By\`, sodt_rating
     FROM (
@@ -224,7 +225,7 @@ app.get("/Bedstesoedsag", (req, res) => {
     );
 });
 // Bedste Kit Score
-app.get("/Kitscore", (req, res) => {
+app.get("/topKitScore", (req, res) => {
     mysqlConnection.query(
         `SELECT Navn, \`By\`, KIT_score
     FROM (
