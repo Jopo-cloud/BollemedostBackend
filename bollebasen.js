@@ -92,11 +92,12 @@ app.get("/bollebasen/bestAtPrice", (req, res) => {
     SELECT
         Navn AS name,
         BMO_Score AS score,
-        Pris_BMO AS price
+        Pris_BMO AS price,
+        \`By\` as bynavn
     FROM rating
     WHERE IsNewest = 1
     AND Pris_BMO > 0
-`;
+`
     // Måske limit 1 til den ovenstående?
 
     mysqlConnection.query(bestAtPriceSql, (error, results) => {
