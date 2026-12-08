@@ -88,6 +88,7 @@ app.get("/bollebasen/top3", (req, res) => {
 
 
 app.get("/bollebasen/bestAtPrice", (req, res) => {
+    let chooseArea = req.query.area;
     const bestAtPriceSql = `
     SELECT
         Navn AS name,
@@ -96,11 +97,12 @@ app.get("/bollebasen/bestAtPrice", (req, res) => {
         \`By\` as bynavn
     FROM rating
     WHERE IsNewest = 1
+      AND \`By\` = ?
     AND Pris_BMO > 0
 `
     // Måske limit 1 til den ovenstående?
 
-    mysqlConnection.query(bestAtPriceSql, (error, results) => {
+    mysqlConnection.query(bestAtPriceSql, [chooseArea], (error, results) => {
         if (error) {
             console.error(error);
             return res.status(500).json({
