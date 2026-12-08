@@ -65,7 +65,7 @@ app.post("/fremtidigLokation/vote", (req, res) => {
 });
 
 // Viser en oversigt over antal stemmer pr. cafe
-app.get("/fremtidigLokation/votingNavn", (req, res) => {
+app.get("/fremtidigLokation/votingByNavn", (req, res) => {
    const by_navn = req.query.by_navn
 
     mysqlConnection.query(`SELECT fremtidig_lokation.lokation_id,navn, count(voting_id) AS antal_stemmer 
