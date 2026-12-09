@@ -63,7 +63,6 @@ app.post("/fremtidigLokation/vote", (req, res) => {
         res.status(201).send("Vote voted!");
         });
 });
-
 // Viser en oversigt over antal stemmer pr. cafe
 app.get("/fremtidigLokation/votingByNavn", (req, res) => {
    const by_navn = req.query.by_navn
