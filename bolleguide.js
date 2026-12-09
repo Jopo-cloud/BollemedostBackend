@@ -25,7 +25,8 @@ const mysqlConnection = mysql.createConnection({
     host: process.env.MYSQL_HOST,
     user: process.env.MYSQL_USER,
     password: process.env.MYSQL_PASSWORD,
-    database: process.env.MYSQL_DATABASE
+    database: process.env.MYSQL_DATABASE,
+    allowPublicKeyRetrieval: true
 });
 mysqlConnection.connect((error) => {
     if (error) {
@@ -63,7 +64,6 @@ app.post("/fremtidigLokation/vote", (req, res) => {
         res.status(201).send("Vote voted!");
         });
 });
-
 // Viser en oversigt over antal stemmer pr. cafe
 app.get("/fremtidigLokation/votingByNavn", (req, res) => {
    const by_navn = req.query.by_navn
