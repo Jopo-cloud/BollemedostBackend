@@ -186,9 +186,9 @@ app.get("/topOst", (req, res) => {
 //Bedste kaffe
 app.get("/topKaffe", (req, res) => {
     mysqlConnection.query(
-        `SELECT Navn, \`By\`, Kaffe_rating
+        `SELECT Navn, \`By\`, Kaffe_rating, 
     FROM (
-        SELECT Navn,\`By\`, Kaffe_rating,
+        SELECT Navn,\`By\`, Kaffe_rating, 
         RANK() OVER (ORDER BY Kaffe_rating DESC) AS placering
     FROM Rating) AS rangeret
     WHERE placering = 1
